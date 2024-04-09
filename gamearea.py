@@ -297,7 +297,7 @@ class GameArea(Gtk.DrawingArea):
 
     def __draw_selected_option(self, context):
         alloc = self.get_allocation()
-        if self.level_data["type"] == GameType.ROWS: 
+        if self.level_data["type"] == GameType.ROWS:
             width = alloc.width // 2 - self.line_width // 2
             height = alloc.height
 
@@ -331,11 +331,11 @@ class GameArea(Gtk.DrawingArea):
     def __draw_bonus_message(self, context, reaction_time):
         if reaction_time != 0 and self.win:
             message = "%s %d" % (_("Bonus +"),self.reaction_time)
-            y = self.show_message(context, message, 30, -140) 
+            y = self.show_message(context, message, 30, -140)
 
-    def __draw_current_score(self, context):	
+    def __draw_current_score(self, context):
         if self.win:
-            message = "%s %d" % (_("Your Score: "), self.score)	
+            message = "%s %d" % (_("Your Score: "), self.score)
             y = self.show_message(context, message, 40, -100)
 
     def __draw_choose_options(self, context):
@@ -463,7 +463,7 @@ class GameArea(Gtk.DrawingArea):
             y = self.show_message(context, message, 40, y)
 
         if self.puzzle_count < self.max_puzzle_count:
-            self.start_timeout(3, self.reset)
+            self.start_timeout(6, self.reset)
             message = "%s %d %s" % (_("The game will restart in"), self.count, _("seconds"))
             y = self.show_message(context, message, 30, y + 40)
 
@@ -595,7 +595,7 @@ class GameArea(Gtk.DrawingArea):
                     cats_in_row = min(m, cats - x)
                     column = 0
                     y += 1
- 
+
                 cat.x = alloc.width // 2 - cats_in_row * (cat.width + space) // 2.0 + (cat.width + space) * column + space // 2
                 cat.y = y
                 column += 1
@@ -616,7 +616,7 @@ class GameArea(Gtk.DrawingArea):
         level = self.level
         if self.win:
             level = self.level + 1
-        
+
         if level > len(list(self.levels.keys())):
             level = 1
 
@@ -650,7 +650,7 @@ class GameArea(Gtk.DrawingArea):
         self.add_cats()
         self.playing = True
 
-        self.start_timeout(15, cb)
+        self.start_timeout(15 + 2 * (self.level-1), cb)
 
     def start(self):
         self.win = True
