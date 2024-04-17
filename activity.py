@@ -75,4 +75,3 @@ class ClassifyCats(activity.Activity):
         else:
             self.button.set_tooltip(_("Start"))
             self.area.stop()
-

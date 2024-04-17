@@ -49,7 +49,8 @@ class GameType:
 
 
 def make_cat_pixbuf(cat_id):
-    img_path = os.path.join(os.path.dirname(os.path.realpath(__file__)),
+    img_path = os.path.join(
+        os.path.dirname(os.path.realpath(__file__)),
         "images/cat" + str(cat_id) + ".svg")
 
     return GdkPixbuf.Pixbuf.new_from_file(img_path)
@@ -74,8 +75,10 @@ class Cat(object):
         self.height = height
         self.dragged = False
 
-        if self.width != self.pixbuf.get_width() or self.height != self.pixbuf.get_height():
-            self.pixbuf = self.pixbuf.scale_simple(self.width, self.height, GdkPixbuf.InterpType.HYPER)
+        if (self.width != self.pixbuf.get_width()
+                or self.height != self.pixbuf.get_height()):
+            self.pixbuf = self.pixbuf.scale_simple(
+                self.width, self.height, GdkPixbuf.InterpType.HYPER)
 
     def draw(self, context, x=None, y=None):
         if x is not None:
@@ -120,9 +123,9 @@ class GameArea(Gtk.DrawingArea):
         with open("levels.json") as file:
             self.levels = json.load(file)
 
-        self.add_events(Gdk.EventMask.POINTER_MOTION_MASK |
-                        Gdk.EventMask.BUTTON_RELEASE_MASK |
-                        Gdk.EventMask.BUTTON_PRESS_MASK)
+        self.add_events(Gdk.EventMask.POINTER_MOTION_MASK
+                        | Gdk.EventMask.BUTTON_RELEASE_MASK
+                        | Gdk.EventMask.BUTTON_PRESS_MASK)
 
         self.connect("motion-notify-event", self.__motion_cb)
         self.connect("button-press-event", self.__press_cb)
@@ -201,10 +204,14 @@ class GameArea(Gtk.DrawingArea):
                 elif y + height > alloc.height - 25:
                     y = alloc.height - height - 25
 
-                if x < left_limit and x + width > left_limit and self.clicked[0] < alloc.width // 2:
+                if x < left_limit \
+                        and x + width > left_limit \
+                        and self.clicked[0] < alloc.width // 2:
                     x = left_limit - width
 
-                elif x + width > right_limit and x < right_limit and self.clicked[0] > alloc.width // 2:
+                elif x + width > right_limit \
+                        and x < right_limit \
+                        and self.clicked[0] > alloc.width // 2:
                     x = right_limit
 
                 self.selected_cat.x = x
@@ -216,7 +223,10 @@ class GameArea(Gtk.DrawingArea):
             else:
                 selected = False
                 for cat in self.cats:
-                    if event.x >= cat.x and event.x <= cat.x + cat.width and event.y >= cat.y and event.y <= cat.y + cat.height:
+                    if (event.x >= cat.x
+                            and event.x <= cat.x + cat.width
+                            and event.y >= cat.y
+                            and event.y <= cat.y + cat.height):
                         self.over_cat = cat
                         selected = True
                         break
@@ -241,7 +251,10 @@ class GameArea(Gtk.DrawingArea):
         elif self.level_data["type"] == GameType.CHOOSE:
             flag_hover = False
             for cat in self.choose_option_cats:
-                if event.x > cat.x and event.x < (cat.x + cat.width) and event.y > cat.y and event.y < (cat.y + cat.height):
+                if (event.x > cat.x
+                        and event.x < (cat.x + cat.width)
+                        and event.y > cat.y
+                        and event.y < (cat.y + cat.height)):
                     self.chosen_cat = cat
                     flag_hover = True
             if not flag_hover:
@@ -269,7 +282,8 @@ class GameArea(Gtk.DrawingArea):
         self.selected_cat = None
         if "type" not in self.level_data.keys():
             return 0
-        if self.level_data["type"] == GameType.ROWS or self.level_data["type"] == GameType.CHOOSE:
+        if (self.level_data["type"] == GameType.ROWS
+                or self.level_data["type"] == GameType.CHOOSE):
             if self.selected_option is not None:
                 self.reaction_time = self.count
                 self.count = 0
@@ -297,7 +311,7 @@ class GameArea(Gtk.DrawingArea):
 
     def __draw_selected_option(self, context):
         alloc = self.get_allocation()
-        if self.level_data["type"] == GameType.ROWS: 
+        if self.level_data["type"] == GameType.ROWS:
             width = alloc.width // 2 - self.line_width // 2
             height = alloc.height
 
@@ -308,7 +322,9 @@ class GameArea(Gtk.DrawingArea):
                 context.fill()
 
             elif self.over_option == self.sides[1]:
-                context.rectangle(alloc.width // 2 + self.line_width // 2, 0, width, height)
+                context.rectangle(
+                    alloc.width // 2 + self.line_width // 2, 0, width, height
+                )
                 context.fill()
 
         elif self.level_data["type"] == GameType.CHOOSE:
@@ -318,7 +334,9 @@ class GameArea(Gtk.DrawingArea):
                 height = self.chosen_cat.height + 20
 
                 context.set_source_rgb(0.9, 0.9, 0.9)
-                context.rectangle(self.chosen_cat.x - 10, self.chosen_cat.y -10, width, height)
+                context.rectangle(self.chosen_cat.x - 10,
+                                  self.chosen_cat.y - 10,
+                                  width, height)
                 context.fill()
 
     def __draw_timeout(self, context):
@@ -330,12 +348,12 @@ class GameArea(Gtk.DrawingArea):
 
     def __draw_bonus_message(self, context, reaction_time):
         if reaction_time != 0 and self.win:
-            message = "%s %d" % (_("Bonus +"),self.reaction_time)
-            y = self.show_message(context, message, 30, -140) 
+            message = "%s %d" % (_("Bonus +"), self.reaction_time)
+            y = self.show_message(context, message, 30, -140)
 
-    def __draw_current_score(self, context):	
+    def __draw_current_score(self, context):
         if self.win:
-            message = "%s %d" % (_("Your Score: "), self.score)	
+            message = "%s %d" % (_("Your Score: "), self.score)
             y = self.show_message(context, message, 40, -100)
 
     def __draw_choose_options(self, context):
@@ -377,7 +395,11 @@ class GameArea(Gtk.DrawingArea):
         context.show_text(message2)
 
     def __draw_count(self, context):
-        message = "%s %d %s" % (_("The game will start in"), self.count, _("seconds"))
+        message = _("%s %d %s") % (
+            _("The game will start in"),
+            self.count,
+            _("seconds")
+        )
         y = self.show_message(context, message, 40)
         self.__draw_help_message(context, y + 30)
 
@@ -406,24 +428,27 @@ class GameArea(Gtk.DrawingArea):
 
         if self.level_data["type"] == GameType.DIVIDED_SCREEN:
             correctly_placed = True
-            catsCount = [0]*5
-
+            catsCount = [0] * 5
             for cat in self.cats:
-                catsCount[cat.cat_id-1]+=1
+                catsCount[cat.cat_id - 1] += 1
 
             for cat in self.cats:
                 if self.sides[0] == SideType.ODD:
-                    if cat.x < alloc.width // 2 and catsCount[cat.cat_id-1] % 2 == 0 :
+                    if (cat.x < alloc.width // 2
+                            and catsCount[cat.cat_id - 1] % 2 == 0):
                         correctly_placed = False
                         break
-                    if cat.x > alloc.width // 2 and catsCount[cat.cat_id-1] % 2 != 0:
+                    if (cat.x > alloc.width // 2
+                            and catsCount[cat.cat_id - 1] % 2 != 0):
                         correctly_placed = False
                         break
                 else:
-                    if cat.x < alloc.width // 2 and catsCount[cat.cat_id-1] % 2 != 0:
+                    if (cat.x < alloc.width // 2
+                            and catsCount[cat.cat_id - 1] % 2 != 0):
                         correctly_placed = False
                         break
-                    if cat.x > alloc.width // 2 and catsCount[cat.cat_id-1] % 2 == 0:
+                    if (cat.x > alloc.width // 2
+                            and catsCount[cat.cat_id - 1] % 2 == 0):
                         correctly_placed = False
                         break
 
@@ -440,7 +465,7 @@ class GameArea(Gtk.DrawingArea):
                 message = _("You selected correctly!")
                 self.win = True
 
-            elif self.selected_option != None:
+            elif self.selected_option is not None:
                 message = _("You selected wrong")
                 self.win = False
             else:
@@ -464,7 +489,11 @@ class GameArea(Gtk.DrawingArea):
 
         if self.puzzle_count < self.max_puzzle_count:
             self.start_timeout(3, self.reset)
-            message = "%s %d %s" % (_("The game will restart in"), self.count, _("seconds"))
+            message = _("%s %d %s") % (
+                _("The game will restart in"),
+                self.count,
+                _("seconds")
+            )
             y = self.show_message(context, message, 30, y + 40)
 
             self.__draw_help_message(context, y + 60)
@@ -499,6 +528,7 @@ class GameArea(Gtk.DrawingArea):
         self.show_message(context, message, 30, 250)
         self.win = True
         self.puzzle_count += 1
+
     def show_message(self, context, message, font_size, y=0):
         alloc = self.get_allocation()
 
@@ -507,7 +537,10 @@ class GameArea(Gtk.DrawingArea):
 
         if width <= alloc.width:
             context.set_source_rgb(0, 0, 0)
-            context.move_to(alloc.width // 2 - width // 2, alloc.height // 2 + y)
+            context.move_to(
+                alloc.width // 2 - width // 2,
+                alloc.height // 2 + y
+            )
             context.show_text(message)
 
             return y + height
@@ -525,7 +558,9 @@ class GameArea(Gtk.DrawingArea):
             remaining_sum = number - 3
 
         for i in range(3):
-            even_number = random.randrange(0, remaining_sum - (3 - i) * 2 + 2, 2)
+            even_number = random.randrange(
+                0, remaining_sum - (3 - i) * 2 + 2, 2
+            )
             divided_nums.append(even_number)
             remaining_sum -= even_number
         divided_nums.append(remaining_sum)
@@ -568,7 +603,12 @@ class GameArea(Gtk.DrawingArea):
             if self.level_data["type"] == GameType.DIVIDED_SCREEN:
                 cat_id = random.choice(cat_ids)
                 cat = Cat(cat_id, cat_width, cat_height)
-                while cat.x < 0 or cat.x + cat.width > alloc.width or (cat.x < alloc.width // 2 and cat.x + cat.width > alloc.width // 2):
+                while (
+                    cat.x < 0
+                    or cat.x + cat.width > alloc.width
+                    or (cat.x < alloc.width // 2
+                        and cat.x + cat.width > alloc.width // 2)
+                ):
                     cat.x = random.randint(0, alloc.width - cat.width)
 
                 while cat.y < 0 or cat.y + cat.height > alloc.height - 20:
@@ -583,7 +623,9 @@ class GameArea(Gtk.DrawingArea):
                     column = 0
                     y += 1
 
-                cat.x = alloc.width // 2 - cats_in_row * (cat.width + space) // 2.0 + (cat.width + space) * column + space // 2
+                cat.x = alloc.width // 2 - cats_in_row \
+                    * (cat.width + space) // 2.0 \
+                    + (cat.width + space) * column + space // 2
                 cat.y = y
                 column += 1
 
@@ -595,8 +637,9 @@ class GameArea(Gtk.DrawingArea):
                     cats_in_row = min(m, cats - x)
                     column = 0
                     y += 1
- 
-                cat.x = alloc.width // 2 - cats_in_row * (cat.width + space) // 2.0 + (cat.width + space) * column + space // 2
+                cat.x = alloc.width // 2 - cats_in_row \
+                    * (cat.width + space) // 2.0 \
+                    + (cat.width + space) * column + space // 2
                 cat.y = y
                 column += 1
             self.cats.append(cat)
@@ -616,7 +659,6 @@ class GameArea(Gtk.DrawingArea):
         level = self.level
         if self.win:
             level = self.level + 1
-        
         if level > len(list(self.levels.keys())):
             level = 1
 
