@@ -489,14 +489,17 @@ class GameArea(Gtk.DrawingArea):
         self.playing = False
         self.score = score
         self.save_highscore()
-        message = _("Game Over")
-        self.show_message(context, message, 124, -100)
+        if self.level == 10 and self.win:
+            message1 = _("You Won")
+        else:
+            message1 = _("Attemps Over, Try Again")
         your_score = "%s %d" % (_("Your Score:"), score)
-        self.show_message(context, your_score, 60, 50)
         high_score = "%s %d" % (_("High Score:"), self.load_highscore())
+        self.show_message(context, your_score, 60, 50)
         self.show_message(context, high_score, 60, 150)
         message = _("Click on the star to start the game.")
         self.show_message(context, message, 30, 250)
+        self.show_message(context, message1, 124, -100)
         self.win = True
         self.puzzle_count += 1
     def show_message(self, context, message, font_size, y=0):

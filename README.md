@@ -1,5 +1,5 @@
 # Classify-Cats
-## A sugar activity where players classify cats based on various criteria.
+A sugar activity where players classify cats based on various criteria.
 
 ## How to Use?
 Classify-Cats is not integrated into the Sugar desktop by default but can be added. Please follow these steps:
