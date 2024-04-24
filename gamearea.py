@@ -624,6 +624,10 @@ class GameArea(Gtk.DrawingArea):
 
     def generate_score(self, reaction_time):
         score = self.score
+        if self.level == 1 and self.max_puzzle_count == 10 and self.win is False:
+            score = 0
+        if self.level == 1:
+            score = 20
         if self.win:
             score = self.score + reaction_time + 20
         return score
@@ -653,7 +657,7 @@ class GameArea(Gtk.DrawingArea):
         self.start_timeout(15 + 2 * (self.level-1), cb)
 
     def start(self):
-        self.win = True
+        self.win = False
         self.puzzle_count = 0
         self.level = 1
         self.score = 0
