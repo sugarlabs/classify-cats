@@ -623,10 +623,13 @@ class GameArea(Gtk.DrawingArea):
         return level
 
     def generate_score(self, reaction_time):
-        score = self.score
-        if self.win:
-            score = self.score + reaction_time + 20
-        return score
+        if self.level == 1:
+            if self.puzzle_count == 10 and not self.win:
+                return 0  # Reset score to 0 for level 1 if conditions are met
+            return 20  # Default score for level 1
+        elif self.win:
+            return self.score + reaction_time + 20  # Bonus for winning other levels
+        return self.score  # No change if the player loses
 
     def bring_to_front(self, cat):
         self.cats.remove(cat)
@@ -649,11 +652,10 @@ class GameArea(Gtk.DrawingArea):
         self.cats = []
         self.add_cats()
         self.playing = True
-
         self.start_timeout(15, cb)
 
     def start(self):
-        self.win = True
+        self.win = False
         self.puzzle_count = 0
         self.level = 1
         self.score = 0
