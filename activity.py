@@ -30,7 +30,7 @@ from sugar3.graphics.toolbutton import ToolButton
 from sugar3.graphics.toolbarbox import ToolbarBox
 from sugar3.activity.widgets import StopButton
 from sugar3.activity.widgets import ActivityToolbarButton
-
+import helpbutton
 
 class ClassifyCats(activity.Activity):
 
@@ -59,7 +59,7 @@ class ClassifyCats(activity.Activity):
         self.button.set_tooltip(_("Start"))
         self.button.connect("clicked", self._change)
         toolbarbox.toolbar.insert(self.button, -1)
-
+        helpbutton.create_help(toolbarbox.toolbar)
         separator = Gtk.SeparatorToolItem()
         separator.props.draw = False
         separator.set_expand(True)
