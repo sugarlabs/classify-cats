@@ -105,7 +105,7 @@ class GameArea(Gtk.DrawingArea):
         self.timeout_id = None
         self.count = None
         self.reaction_time = 0
-        self.level = 1
+        self.level = 0
         self.levels = {}
         self.level_data = {}
         self.score = 0
@@ -655,7 +655,7 @@ class GameArea(Gtk.DrawingArea):
     def start(self):
         self.win = True
         self.puzzle_count = 0
-        self.level = 1
+        self.level = 0
         self.score = 0
         self.cats = []
         self.start_timeout(5, self.reset, True)
